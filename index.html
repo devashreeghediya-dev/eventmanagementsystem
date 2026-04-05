@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <h2>Parul University</h2>
+    <h1>Event Management Portal</h1>
+    <p class="welcome-text">
+        Welcome Students 👋 Discover Events, Register Easily & Stay Updated
+    </p>
+</header>
+<nav>
+<div class="hero">
+    <h1>Welcome to Event Portal 🎉</h1>
+    <p>Manage and explore all university events in one place</p>
+</div>
+    <button onclick="show('register')">Register</button>
+    <button onclick="show('login')">Login</button>
+    <button onclick="show('dashboard')">Dashboard</button>
+    <button onclick="showAllStudents()">Students</button>
+    <button onclick="showEventCount()">Event Count</button>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+
+<p id="welcomeUser" class="welcome-user"></p>
+
+<div class="main">
+
+<!-- REGISTER -->
+<div id="register" class="card">
+    <h2>Create Account</h2>
+    <input id="regName" placeholder="Full Name">
+    <input id="regEmail" placeholder="Email">
+    <input id="regPass" placeholder="Password">
+
+    <!-- kept as you had (optional for profile) -->
+    <input id="studentMobile" placeholder="Mobile Number">
+    <input id="studentSemester" placeholder="Semester">
+    <input id="studentEnroll" placeholder="Enrollment Number">
+    <input id="studentAge" placeholder="Age">
+
+    <button onclick="register()">Register</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="card hidden">
+    <h2>Welcome Back</h2>
+    <input id="logEmail" placeholder="Email">
+    <input id="logPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="card hidden">
+    <h2>Dashboard</h2>
+
+    <button onclick="alert('working')">Test</button>
+
+    <input type="text" id="searchEvent" placeholder="Search Event..." onkeyup="searchEvents()">
+
+    <div class="dashboard-cards">
+        <div class="card-box blue">
+            Students<br><span id="studentCount">0</span>
+        </div>
+
+        <div class="card-box red">
+            Faculty<br>1
+        </div>
+
+        <div class="card-box gray">
+            Events<br><span id="eventCount">0</span>
+        </div>
+
+        <div class="card-box green">
+            Users<br>1
+        </div>
+    </div>
+
+    <div class="form">
+        <input id="eventName" placeholder="Event Name">
+        <input type="date" id="eventDate">
+        <input id="eventTime" placeholder="Time">
+        <input id="eventVenue" placeholder="Venue">
+        <input id="eventDesc" placeholder="Description">
+        <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <h3>Upcoming Events</h3>
+    <div id="events" class="event-grid"></div>
+</div>
+
+<!-- EVENT REGISTRATION PAGE -->
+<div id="eventRegisterPage" class="card hidden">
+    <h2 id="eventTitle">Register</h2>
+
+    <input id="studentName" placeholder="Student Name">
+    <input id="studentEmail" placeholder="Student Email">
+
+    
+    <input id="studentMobile" placeholder="Mobile Number">
+    <input id="studentSemester" placeholder="Semester">
+    <input id="studentEnroll" placeholder="Enrollment Number">
+    <input id="studentAge" placeholder="Age">
+
+    <button onclick="payNow()">Pay & Register</button>
+
+    <h3>Registered Students</h3>
+    <table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Semester</th>
+            <th>Enrollment</th>
+            <th>Age</th>
+        </tr>
+    </thead>
+    <tbody id="studentList"></tbody>
+</table>
+
+    <button onclick="backToDashboard()">Back</button>
+</div>
+
+<!-- ALL STUDENTS PAGE -->
+<div id="allStudentsPage" class="card hidden">
+    <h2>All Registered Students</h2>
+    <div id="allStudents"></div>
+</div>
+
+<!-- EVENT COUNT PAGE -->
+<div id="eventCountPage" class="card hidden">
+    <h2>Total Events</h2>
+    <h1 id="eventCount">0</h1>
+    <p>Total number of events created in the system</p>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<footer>
+    <p>© 2026 Parul University Event Management Portal</p>
+</footer>
+
+</body>
+</html>
